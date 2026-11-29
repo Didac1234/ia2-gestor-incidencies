@@ -58,3 +58,59 @@ export function obtenirIncidencia(id) {
   }
   return null;
 }
+
+export const ESTATS = ["obert", "en procés", "tancat"];
+export const PRIORITATS = ["baixa", "mitjana", "alta"];
+
+export function validarIncidencia(dades) {
+  const errors = {};
+
+  if (dades.titol.trim() === "") {
+    errors.titol = "El títol és obligatori.";
+  }
+  if (dades.descripcio.trim() === "") {
+    errors.descripcio = "La descripció és obligatòria.";
+  }
+  if (dades.assignat.trim() === "") {
+    errors.assignat = "La persona assignada és obligatòria.";
+  }
+  if (!ESTATS.includes(dades.estat)) {
+    errors.estat = "L'estat no és vàlid.";
+  }
+  if (!PRIORITATS.includes(dades.prioritat)) {
+    errors.prioritat = "La prioritat no és vàlida.";
+  }
+
+  return errors;
+}
+
+export function afegirIncidencia(dades) {
+  const incidencia = {
+    id: crypto.randomUUID(),
+    titol: dades.titol.trim(),
+    descripcio: dades.descripcio.trim(),
+    estat: dades.estat,
+    prioritat: dades.prioritat,
+    dataCreacio: new Date().toISOString().slice(0, 10),
+    assignat: dades.assignat.trim(),
+  };
+
+  incidencies.push(incidencia);
+  return incidencia;
+}
+
+export function actualitzarIncidencia(id, dades) {
+  const incidencia = obtenirIncidencia(id);
+
+  if (!incidencia) {
+    return null;
+  }
+
+  incidencia.titol = dades.titol.trim();
+  incidencia.descripcio = dades.descripcio.trim();
+  incidencia.assignat = dades.assignat.trim();
+  incidencia.estat = dades.estat;
+  incidencia.prioritat = dades.prioritat;
+
+  return incidencia;
+}

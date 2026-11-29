@@ -2,20 +2,53 @@ import "./style.css";
 import {
   obtenirIncidencies,
   obtenirIncidencia,
+  validarIncidencia,
+  afegirIncidencia,
 } from "./services/incidenciesService.js";
 import { Llistat } from "./components/Llistat.js";
 import { Detall } from "./components/Detall.js";
+import { Formulari } from "./components/Formulari.js";
 import { NoTrobat } from "./components/NoTrobat.js";
 import { obtenirRuta } from "./router.js";
 
 const app = document.querySelector("#app");
+
+function dadesBuides() {
+  return {
+    titol: "",
+    descripcio: "",
+    assignat: "",
+    estat: "obert",
+    prioritat: "mitjana",
+  };
+}
+
+function pintarFormulari(dades, errors, mode, id) {
+  app.innerHTML = Formulari(dades, errors, mode, id);
+  const primerError = app.querySelector("[aria-invalid='true']");
+  if (primerError) {
+    primerError.focus();
+  }
+}
 
 function pintar() {
   const ruta = obtenirRuta();
 
   if (ruta.vista === "llistat") {
     app.innerHTML = Llistat(obtenirIncidencies());
-  } else if (ruta.vista === "detall") {
+  } else if (ruta.vista === "nova") {
+    pintarFormulari(dadesBuides(), {}, "nova", "");
+  }
+     else if (ruta.vista === "editar") {
+    const incidencia = obtenirIncidencia(ruta.id);
+    if (incidencia) {
+      pintarFormulari(incidencia, {}, "editar", incidencia.id);
+    } else {
+      app.innerHTML = NoTrobat(
+        "No s'ha trobat cap incidència amb l'ID " + ruta.id + "."
+      );
+    }
+  }else if (ruta.vista === "detall") {
     const incidencia = obtenirIncidencia(ruta.id);
     if (incidencia) {
       app.innerHTML = Detall(incidencia);
@@ -28,6 +61,47 @@ function pintar() {
     app.innerHTML = NoTrobat("Aquesta ruta no existeix.");
   }
 }
+
+function desarFormulari(form) {
+  const mode = form.dataset.mode;
+  const id = form.dataset.id;
+
+  const dades = {
+    titol: form.elements["titol"].value,
+    descripcio: form.elements["descripcio"].value,
+    assignat: form.elements["assignat"].value,
+    estat: form.elements["estat"].value,
+    prioritat: form.elements["prioritat"].value,
+  };
+
+  const errors = validarIncidencia(dades);
+
+  if (Object.keys(errors).length > 0) {
+    pintarFormulari(dades, errors, mode, id);
+    return;
+  }
+
+    let incidencia;
+  if (mode === "editar") {
+    incidencia = actualitzarIncidencia(id, dades);
+  } else {
+    incidencia = afegirIncidencia(dades);
+  }
+
+  if (!incidencia) {
+    window.location.hash = "#/incidencies";
+    return;
+  }
+
+  window.location.hash = "#/incidencies/" + incidencia.id;
+}
+
+app.addEventListener("submit", function (event) {
+  if (event.target.dataset.action === "desar") {
+    event.preventDefault();
+    desarFormulari(event.target);
+  }
+});
 
 window.addEventListener("hashchange", pintar);
 pintar();

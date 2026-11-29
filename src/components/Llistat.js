@@ -11,7 +11,10 @@ export function Llistat(incidencies) {
       files += `
         <tr>
           <td>${escaparHtml(inc.id)}</td>
-            <td><a href="#/incidencies/${escaparHtml(inc.id)}">Veure</a></td>
+            <td>
+            <a href="#/incidencies/${escaparHtml(inc.id)}">Veure</a>
+            <a href="#/incidencies/${escaparHtml(inc.id)}/editar">Edita</a>
+          </td>
           <td>${escaparHtml(inc.titol)}</td>
           <td>${escaparHtml(inc.descripcio)}</td>
           <td>${escaparHtml(inc.estat)}</td>
@@ -41,8 +44,9 @@ export function Llistat(incidencies) {
     `;
   }
 
-  return `
+    return `
     <h2>Incidències</h2>
+    <a class="boto" href="#/incidencies/nova">Nova incidència</a>
     ${cos}
   `;
 }
