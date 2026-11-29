@@ -4,6 +4,8 @@ import {
   obtenirIncidencia,
   validarIncidencia,
   afegirIncidencia,
+  actualitzarIncidencia,
+  eliminarIncidencia,
 } from "./services/incidenciesService.js";
 import { Llistat } from "./components/Llistat.js";
 import { Detall } from "./components/Detall.js";
@@ -100,6 +102,26 @@ app.addEventListener("submit", function (event) {
   if (event.target.dataset.action === "desar") {
     event.preventDefault();
     desarFormulari(event.target);
+  }
+});
+
+app.addEventListener("click", function (event) {
+  if (event.target.dataset.action === "eliminar") {
+    const id = event.target.dataset.id;
+    const incidencia = obtenirIncidencia(id);
+
+    if (!incidencia) {
+      return;
+    }
+
+    const confirmat = window.confirm(
+      "Vols eliminar la incidència \"" + incidencia.titol + "\"?"
+    );
+
+    if (confirmat) {
+      eliminarIncidencia(id);
+      pintar();
+    }
   }
 });
 

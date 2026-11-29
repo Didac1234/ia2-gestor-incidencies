@@ -11,9 +11,10 @@ export function Llistat(incidencies) {
       files += `
         <tr>
           <td>${escaparHtml(inc.id)}</td>
-            <td>
+            <td class="accions">
             <a href="#/incidencies/${escaparHtml(inc.id)}">Veure</a>
             <a href="#/incidencies/${escaparHtml(inc.id)}/editar">Edita</a>
+            <button type="button" data-action="eliminar" data-id="${escaparHtml(inc.id)}">Elimina</button>
           </td>
           <td>${escaparHtml(inc.titol)}</td>
           <td>${escaparHtml(inc.descripcio)}</td>
