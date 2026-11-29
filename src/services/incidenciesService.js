@@ -1,4 +1,4 @@
-const incidencies = [
+const dadesMostra = [
   {
     id: "inc-1",
     titol: "Error d'inici de sessió",
@@ -45,6 +45,28 @@ const incidencies = [
     assignat: "Carlos Ruiz",
   },
 ];
+
+const CLAU = "incidencies";
+let incidencies = [];
+
+function guardar() {
+  localStorage.setItem(CLAU, JSON.stringify(incidencies));
+}
+
+function carregar() {
+  const text = localStorage.getItem(CLAU);
+
+  if (text === null) {
+    incidencies = dadesMostra.map(function (inc) {
+      return { ...inc };
+    });
+    guardar();
+  } else {
+    incidencies = JSON.parse(text);
+  }
+}
+
+carregar();
 
 export function obtenirIncidencies() {
   return incidencies;
@@ -95,6 +117,7 @@ export function afegirIncidencia(dades) {
     assignat: dades.assignat.trim(),
   };
 
+  guardar();
   incidencies.push(incidencia);
   return incidencia;
 }
@@ -111,7 +134,7 @@ export function actualitzarIncidencia(id, dades) {
   incidencia.assignat = dades.assignat.trim();
   incidencia.estat = dades.estat;
   incidencia.prioritat = dades.prioritat;
-
+  guardar();
   return incidencia;
 }
 
@@ -119,6 +142,7 @@ export function eliminarIncidencia(id) {
   for (let i = 0; i < incidencies.length; i++) {
     if (incidencies[i].id === id) {
       incidencies.splice(i, 1);
+      guardar();
       return true;
     }
   }
