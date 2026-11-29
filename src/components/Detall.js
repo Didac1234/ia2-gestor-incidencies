@@ -19,6 +19,7 @@ export function Detall(inc) {
       <dt>Data de creació</dt>
       <dd>${escaparHtml(inc.dataCreacio)}</dd>
     </dl>
+    <a class="boto" href="#/incidencies/${escaparHtml(inc.id)}/editar">Edita</a>
     <a class="boto" href="#/incidencies">Torna al llistat</a>
   `;
 }

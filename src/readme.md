@@ -22,12 +22,14 @@ SPA amb JavaScript pur i Vite per gestionar incidències informàtiques.
 - src/router.js: interpreta la ruta del hash
 - src/components/Detall.js: vista de detall
 - src/components/NoTrobat.js: missatge per a rutes o IDs inexistents
+src/components/Formulari.js: formulari reutilitzat per a alta i edició.
 
 ## Rutes
 
 #/incidencies: llistat
 #/incidencies/ID: detall
 Una ruta desconeguda o un ID inexistent mostra un missatge i un enllaç al llistat. hashchange es registra una sola vegada.
+#/incidencies/nova (alta) y #/incidencies/ID/editar (edició)
 
 ## Persistència
 
@@ -51,4 +53,4 @@ ID inexistent i ruta inexistent: OK
 
 | Exercici | Sessions | Branca | Commits obligatoris (SHA) | PR (URL) | Etiqueta i SHA de merge | Comprovacions/resultat |
 |---|---|---|---|---|---|---|
-| E02 | S3 i S6 | ia2/e02-vistes | SHA commit 1, SHA commit 2 | pendent | v0.2.0 (SHA pendent) | Llistat→detall→retorn, Enrere/Endavant, URL directa, ID/ruta inexistents: OK |
+| E03 | S3, S4 i S6 | ia2/e03-formulari | SHA commit 1, SHA commit 2 | pendent | v0.3.0 (SHA pendent) | Alta vàlida/invàlida, espais, edició, cancel·lació, canvi de fitxa, ID/data: OK |
