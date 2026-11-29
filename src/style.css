@@ -49,3 +49,13 @@ th {
   padding: 20px;
   border: 1px solid #ddd;
 }
+
+.boto {
+  display: inline-block;
+  background: #0d6efd;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 4px;
+  text-decoration: none;
+  margin: 10px 10px 10px 0;
+}
