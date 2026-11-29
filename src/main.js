@@ -7,12 +7,14 @@ import {
   actualitzarIncidencia,
   eliminarIncidencia,
   filtrarPerEstat,
+  obtenirError,
 } from "./services/incidenciesService.js";
 import { Llistat } from "./components/Llistat.js";
 import { Detall } from "./components/Detall.js";
 import { Formulari } from "./components/Formulari.js";
 import { NoTrobat } from "./components/NoTrobat.js";
 import { obtenirRuta } from "./router.js";
+import { escaparHtml } from "./utils.js";
 
 const app = document.querySelector("#app");
 let filtreEstat = "";
@@ -35,7 +37,7 @@ function pintarFormulari(dades, errors, mode, id) {
   }
 }
 
-function pintar() {
+function pintarVista() {
   const ruta = obtenirRuta();
 
   if (ruta.vista === "llistat") {
@@ -64,6 +66,18 @@ function pintar() {
     }
   } else {
     app.innerHTML = NoTrobat("Aquesta ruta no existeix.");
+  }
+}
+
+function pintar() {
+  pintarVista();
+
+  const error = obtenirError();
+  if (error !== "") {
+    app.insertAdjacentHTML(
+      "afterbegin",
+      `<p class="error-general" role="alert">${escaparHtml(error)}</p>`
+    );
   }
 }
 

@@ -35,7 +35,7 @@ Una ruta desconeguda o un ID inexistent mostra un missatge i un enllaç al llist
 
 ## Persistència
 
-Encara no hi ha persistència: les dades es perden en recarregar (s'afegeix a E05).
+"Les incidències es desen a localStorage amb la clau incidencies en format JSON. Es desa després de cada alta, edició o eliminació. Les dades de mostra només es carreguen si la clau no existeix, i una llista buida desada es respecta. Si el JSON està malmès, té un format incorrecte o localStorage no es pot llegir, es mostra un error i no es desa res per no sobreescriure les dades. Si falla l'escriptura, es mostra un error i no s'anuncia cap desament correcte."
 
 ## Comprovacions
 
@@ -55,4 +55,4 @@ ID inexistent i ruta inexistent: OK
 
 | Exercici | Sessions | Branca | Commits obligatoris (SHA) | PR (URL) | Etiqueta i SHA de merge | Comprovacions/resultat |
 |---|---|---|---|---|---|---|
-| E04 | S2, S3 i S5 | ia2/e04-filtre-eliminacio | SHA commit 1, SHA commit 2 | pendent | v0.4.0 (SHA pendent) | Eliminar, cancel·lar, filtrar per estat, editar coincidència, eliminar-ho tot, una sola execució per acció: OK |
+| E05 | S5 i S6 | ia2/e05-persistencia | SHA commit 1, SHA commit 2 | pendent | v1.0.0 (SHA pendent) | Persistència, llista buida, recàrrega de detall, errors locals, build: OK |
