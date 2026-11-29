@@ -1,3 +1,8 @@
+const CLAU = "incidencies";
+
+export const ESTATS = ["obert", "en procés", "tancat"];
+export const PRIORITATS = ["baixa", "mitjana", "alta"];
+
 const dadesMostra = [
   {
     id: "inc-1",
@@ -46,27 +51,110 @@ const dadesMostra = [
   },
 ];
 
-const CLAU = "incidencies";
 let incidencies = [];
+let errorStorage = "";
+let dadesIlegibles = false;
+
+function esIncidenciaValida(inc) {
+  if (typeof inc !== "object" || inc === null) {
+    return false;
+  }
+  if (typeof inc.id !== "string" || inc.id === "") {
+    return false;
+  }
+  if (typeof inc.titol !== "string") {
+    return false;
+  }
+  if (typeof inc.descripcio !== "string") {
+    return false;
+  }
+  if (typeof inc.assignat !== "string") {
+    return false;
+  }
+  if (typeof inc.dataCreacio !== "string") {
+    return false;
+  }
+  if (!ESTATS.includes(inc.estat)) {
+    return false;
+  }
+  if (!PRIORITATS.includes(inc.prioritat)) {
+    return false;
+  }
+  return true;
+}
+
+function sonDadesValides(dades) {
+  if (!Array.isArray(dades)) {
+    return false;
+  }
+
+  const ids = [];
+  for (const inc of dades) {
+    if (!esIncidenciaValida(inc)) {
+      return false;
+    }
+    if (ids.includes(inc.id)) {
+      return false;
+    }
+    ids.push(inc.id);
+  }
+  return true;
+}
 
 function guardar() {
-  localStorage.setItem(CLAU, JSON.stringify(incidencies));
+  if (dadesIlegibles) {
+    errorStorage =
+      "Les dades desades no s'han pogut llegir, per això no es desa cap canvi.";
+    return false;
+  }
+
+  try {
+    localStorage.setItem(CLAU, JSON.stringify(incidencies));
+    errorStorage = "";
+    return true;
+  } catch (error) {
+    errorStorage =
+      "No s'han pogut desar les dades a localStorage. Els canvis no s'han guardat.";
+    return false;
+  }
 }
 
 function carregar() {
-  const text = localStorage.getItem(CLAU);
+  let text = null;
+
+  try {
+    text = localStorage.getItem(CLAU);
+  } catch (error) {
+    dadesIlegibles = true;
+    errorStorage =
+      "No s'ha pogut llegir localStorage. No es desarà cap canvi.";
+    return;
+  }
 
   if (text === null) {
     incidencies = dadesMostra.map(function (inc) {
       return { ...inc };
     });
     guardar();
-  } else {
-    incidencies = JSON.parse(text);
+    return;
+  }
+
+  try {
+    const dades = JSON.parse(text);
+    if (!sonDadesValides(dades)) {
+      throw new Error("Format incorrecte");
+    }
+    incidencies = dades;
+  } catch (error) {
+    dadesIlegibles = true;
+    errorStorage =
+      "Les dades desades estan malmeses o tenen un format incorrecte. No s'han sobreescrit.";
   }
 }
 
-carregar();
+export function obtenirError() {
+  return errorStorage;
+}
 
 export function obtenirIncidencies() {
   return incidencies;
@@ -80,9 +168,6 @@ export function obtenirIncidencia(id) {
   }
   return null;
 }
-
-export const ESTATS = ["obert", "en procés", "tancat"];
-export const PRIORITATS = ["baixa", "mitjana", "alta"];
 
 export function validarIncidencia(dades) {
   const errors = {};
@@ -117,8 +202,8 @@ export function afegirIncidencia(dades) {
     assignat: dades.assignat.trim(),
   };
 
-  guardar();
   incidencies.push(incidencia);
+  guardar();
   return incidencia;
 }
 
@@ -134,6 +219,7 @@ export function actualitzarIncidencia(id, dades) {
   incidencia.assignat = dades.assignat.trim();
   incidencia.estat = dades.estat;
   incidencia.prioritat = dades.prioritat;
+
   guardar();
   return incidencia;
 }
@@ -162,3 +248,5 @@ export function filtrarPerEstat(estat) {
   }
   return resultat;
 }
+
+carregar();
