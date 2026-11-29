@@ -85,3 +85,20 @@ button[data-action="eliminar"] {
   padding: 6px 10px;
   border-radius: 4px;
 }
+
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.filtre label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.filtre select {
+  padding: 8px;
+}

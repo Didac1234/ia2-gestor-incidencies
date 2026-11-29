@@ -124,3 +124,17 @@ export function eliminarIncidencia(id) {
   }
   return false;
 }
+
+export function filtrarPerEstat(estat) {
+  if (estat === "") {
+    return incidencies;
+  }
+
+  const resultat = [];
+  for (const inc of incidencies) {
+    if (inc.estat === estat) {
+      resultat.push(inc);
+    }
+  }
+  return resultat;
+}
