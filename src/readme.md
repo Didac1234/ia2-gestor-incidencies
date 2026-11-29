@@ -31,6 +31,8 @@ src/components/Formulari.js: formulari reutilitzat per a alta i edició.
 Una ruta desconeguda o un ID inexistent mostra un missatge i un enllaç al llistat. hashchange es registra una sola vegada.
 #/incidencies/nova (alta) y #/incidencies/ID/editar (edició)
 
+"Eliminar i filtrar no tenen ruta pròpia: s'executen al llistat amb delegació d'esdeveniments sobre #app".
+
 ## Persistència
 
 Encara no hi ha persistència: les dades es perden en recarregar (s'afegeix a E05).
@@ -53,4 +55,4 @@ ID inexistent i ruta inexistent: OK
 
 | Exercici | Sessions | Branca | Commits obligatoris (SHA) | PR (URL) | Etiqueta i SHA de merge | Comprovacions/resultat |
 |---|---|---|---|---|---|---|
-| E03 | S3, S4 i S6 | ia2/e03-formulari | SHA commit 1, SHA commit 2 | pendent | v0.3.0 (SHA pendent) | Alta vàlida/invàlida, espais, edició, cancel·lació, canvi de fitxa, ID/data: OK |
+| E04 | S2, S3 i S5 | ia2/e04-filtre-eliminacio | SHA commit 1, SHA commit 2 | pendent | v0.4.0 (SHA pendent) | Eliminar, cancel·lar, filtrar per estat, editar coincidència, eliminar-ho tot, una sola execució per acció: OK |
