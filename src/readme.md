@@ -51,4 +51,4 @@ ID inexistent i ruta inexistent: OK
 
 | Exercici | Sessions | Branca | Commits obligatoris (SHA) | PR (URL) | Etiqueta i SHA de merge | Comprovacions/resultat |
 |---|---|---|---|---|---|---|
-| E01 | S2, S5 i S6 | ia2/e01-llistat | pendent | pendent | v0.1.0 (SHA pendent) | Dades de mostra, taula buida, HTML escapat: OK |
+| E02 | S3 i S6 | ia2/e02-vistes | SHA commit 1, SHA commit 2 | pendent | v0.2.0 (SHA pendent) | Llistat→detall→retorn, Enrere/Endavant, URL directa, ID/ruta inexistents: OK |
