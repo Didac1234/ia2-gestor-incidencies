@@ -49,3 +49,12 @@ const incidencies = [
 export function obtenirIncidencies() {
   return incidencies;
 }
+
+export function obtenirIncidencia(id) {
+  for (const inc of incidencies) {
+    if (inc.id === id) {
+      return inc;
+    }
+  }
+  return null;
+}
