@@ -114,3 +114,27 @@ export function actualitzarIncidencia(id, dades) {
 
   return incidencia;
 }
+
+export function eliminarIncidencia(id) {
+  for (let i = 0; i < incidencies.length; i++) {
+    if (incidencies[i].id === id) {
+      incidencies.splice(i, 1);
+      return true;
+    }
+  }
+  return false;
+}
+
+export function filtrarPerEstat(estat) {
+  if (estat === "") {
+    return incidencies;
+  }
+
+  const resultat = [];
+  for (const inc of incidencies) {
+    if (inc.estat === estat) {
+      resultat.push(inc);
+    }
+  }
+  return resultat;
+}

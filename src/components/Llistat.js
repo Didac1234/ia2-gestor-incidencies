@@ -1,26 +1,50 @@
 import { escaparHtml } from "../utils.js";
+import { ESTATS } from "../services/incidenciesService.js";
 
-export function Llistat(incidencies) {
+function selectorFiltre(filtre) {
+  let opcions = `<option value="">Tots</option>`;
+
+  for (const estat of ESTATS) {
+    let marcat = "";
+    if (estat === filtre) {
+      marcat = " selected";
+    }
+    opcions += `<option value="${escaparHtml(estat)}"${marcat}>${escaparHtml(estat)}</option>`;
+  }
+
+  return `
+    <div class="filtre">
+      <label for="filtre-estat">Filtrar per estat</label>
+      <select id="filtre-estat" data-action="filtrar">${opcions}</select>
+    </div>
+  `;
+}
+
+export function Llistat(incidencies, filtre, total) {
   let cos = "";
 
-  if (incidencies.length === 0) {
+  if (total === 0) {
     cos = `<p class="buit">No hi ha incidències.</p>`;
+  } else if (incidencies.length === 0) {
+    cos = `<p class="buit">Cap incidència té l'estat seleccionat.</p>`;
   } else {
     let files = "";
     for (const inc of incidencies) {
+      const id = escaparHtml(inc.id);
       files += `
         <tr>
-          <td>${escaparHtml(inc.id)}</td>
-            <td>
-            <a href="#/incidencies/${escaparHtml(inc.id)}">Veure</a>
-            <a href="#/incidencies/${escaparHtml(inc.id)}/editar">Edita</a>
-          </td>
+          <td>${id}</td>
           <td>${escaparHtml(inc.titol)}</td>
           <td>${escaparHtml(inc.descripcio)}</td>
           <td>${escaparHtml(inc.estat)}</td>
           <td>${escaparHtml(inc.prioritat)}</td>
           <td>${escaparHtml(inc.assignat)}</td>
           <td>${escaparHtml(inc.dataCreacio)}</td>
+          <td class="accions">
+            <a href="#/incidencies/${id}">Veure</a>
+            <a href="#/incidencies/${id}/editar">Edita</a>
+            <button type="button" data-action="eliminar" data-id="${id}">Elimina</button>
+          </td>
         </tr>
       `;
     }
@@ -44,9 +68,12 @@ export function Llistat(incidencies) {
     `;
   }
 
-    return `
+  return `
     <h2>Incidències</h2>
-    <a class="boto" href="#/incidencies/nova">Nova incidència</a>
+    <div class="barra">
+      ${selectorFiltre(filtre)}
+      <a class="boto" href="#/incidencies/nova">Nova incidència</a>
+    </div>
     ${cos}
   `;
 }

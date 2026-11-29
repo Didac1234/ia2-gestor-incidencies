@@ -4,6 +4,9 @@ import {
   obtenirIncidencia,
   validarIncidencia,
   afegirIncidencia,
+  actualitzarIncidencia,
+  eliminarIncidencia,
+  filtrarPerEstat,
 } from "./services/incidenciesService.js";
 import { Llistat } from "./components/Llistat.js";
 import { Detall } from "./components/Detall.js";
@@ -12,6 +15,7 @@ import { NoTrobat } from "./components/NoTrobat.js";
 import { obtenirRuta } from "./router.js";
 
 const app = document.querySelector("#app");
+let filtreEstat = "";
 
 function dadesBuides() {
   return {
@@ -35,7 +39,8 @@ function pintar() {
   const ruta = obtenirRuta();
 
   if (ruta.vista === "llistat") {
-    app.innerHTML = Llistat(obtenirIncidencies());
+        const total = obtenirIncidencies().length;
+    app.innerHTML = Llistat(filtrarPerEstat(filtreEstat), filtreEstat, total);
   } else if (ruta.vista === "nova") {
     pintarFormulari(dadesBuides(), {}, "nova", "");
   }
@@ -100,6 +105,34 @@ app.addEventListener("submit", function (event) {
   if (event.target.dataset.action === "desar") {
     event.preventDefault();
     desarFormulari(event.target);
+  }
+});
+
+app.addEventListener("click", function (event) {
+  if (event.target.dataset.action === "eliminar") {
+    const id = event.target.dataset.id;
+    const incidencia = obtenirIncidencia(id);
+
+    if (!incidencia) {
+      return;
+    }
+
+    const confirmat = window.confirm(
+      "Vols eliminar la incidència \"" + incidencia.titol + "\"?"
+    );
+
+    if (confirmat) {
+      eliminarIncidencia(id);
+      pintar();
+    }
+  }
+});
+
+app.addEventListener("change", function (event) {
+  if (event.target.dataset.action === "filtrar") {
+    filtreEstat = event.target.value;
+    pintar();
+    document.querySelector("#filtre-estat").focus();
   }
 });
 
